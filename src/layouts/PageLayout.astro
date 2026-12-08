@@ -5,20 +5,20 @@ interface Props {
   title: string;
   description?: string;
   intro?: string;
-  narrow?: boolean;
   noindex?: boolean;
 }
 
-const { title, description, intro, narrow = false, noindex = false } = Astro.props;
-const className = narrow ? 'article-container' : 'container';
+const { title, description, intro, noindex = false } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description ?? intro} noindex={noindex}>
-  <section class="page-hero">
-    <div class={className}>
+  <div class="container">
+    <header class="page-header">
+      <slot name="eyebrow" />
       <h1>{title}</h1>
-      {intro && <p class="lead">{intro}</p>}
-    </div>
-  </section>
-  <slot />
+      {intro && <p class="page-intro">{intro}</p>}
+      <slot name="meta" />
+    </header>
+    <slot />
+  </div>
 </BaseLayout>

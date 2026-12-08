@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
+import { presentLinks, slugOf } from '../../utils/content';
 
 export async function getStaticPaths() {
   const projects = Object.values(import.meta.glob('../../content/projects/*.md', { eager: true })).filter(
@@ -7,39 +8,32 @@ export async function getStaticPaths() {
   );
 
   return projects.map((project) => ({
-    params: {
-      slug: project.file.split('/').pop()?.replace(/\.md$/, ''),
-    },
+    params: { slug: slugOf(project.file) },
     props: { project },
   }));
 }
 
 const { project } = Astro.props;
 const Content = project.default;
-const links = Object.entries(project.frontmatter.links ?? {}).filter(([, href]) => href);
+const { title, description, status, date, tags = [], links } = project.frontmatter;
+const projectLinks = presentLinks(links);
 ---
 
-<PageLayout
-  title={project.frontmatter.title}
-  intro={project.frontmatter.description}
-  narrow
->
-  <section class="section article-container">
-    <p class="meta">
-      {project.frontmatter.status} · {new Date(project.frontmatter.date).getFullYear()}
-    </p>
-    {project.frontmatter.tags?.length > 0 && (
-      <div class="tag-row">
-        {project.frontmatter.tags.map((tag: string) => <span class="tag">{tag}</span>)}
-      </div>
+<PageLayout title={title} intro={description}>
+  <Fragment slot="meta">
+    <p class="page-meta">{status} · {new Date(date).getFullYear()}</p>
+    {tags.length > 0 && (
+      <ul class="tag-list">
+        {tags.map((tag: string) => <li class="tag">{tag}</li>)}
+      </ul>
     )}
-    {links.length > 0 && (
-      <div class="item-links">
-        {links.map(([label, href]) => <a href={href as string}>{label}</a>)}
-      </div>
+    {projectLinks.length > 0 && (
+      <p class="entry-links">
+        {projectLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
     )}
-  </section>
-  <section class="article-container prose">
+  </Fragment>
+  <article class="prose">
     <Content />
-  </section>
+  </article>
 </PageLayout>

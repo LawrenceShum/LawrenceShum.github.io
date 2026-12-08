@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import { slugOf } from '../../utils/content';
 
 const projects = Object.values(import.meta.glob('../../content/projects/*.md', { eager: true }))
   .filter((project) => !project.frontmatter.draft)
@@ -10,17 +11,8 @@ const projects = Object.values(import.meta.glob('../../content/projects/*.md', {
   );
 ---
 
-<PageLayout title="Projects" intro="Research systems, experiments, and technical prototypes.">
-  <section class="section">
-    <div class="container project-grid">
-      {
-        projects.map((project) => (
-          <ProjectCard
-            project={project}
-            slug={project.file.split('/').pop()?.replace(/\.md$/, '')}
-          />
-        ))
-      }
-    </div>
-  </section>
+<PageLayout title="Projects" description="Research projects and prototypes by Ruihong Cen.">
+  <div class="entry-list">
+    {projects.map((project) => <ProjectCard project={project} slug={slugOf(project.file)} />)}
+  </div>
 </PageLayout>

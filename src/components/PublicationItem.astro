@@ -1,39 +1,60 @@
 ---
+import { profile } from '../data/profile';
+import { presentLinks } from '../utils/content';
+
 interface Publication {
   title: string;
   authors: string[];
   venue: string;
   year: number;
   status?: string;
+  // Teaser image or looping video, e.g. '/images/publications/my-paper.jpg' or '.mp4'.
+  image?: string;
   links?: Record<string, string>;
   summary?: string;
   selected?: boolean;
 }
 
 const { publication } = Astro.props as { publication: Publication };
-const links = Object.entries(publication.links ?? {}).filter(([, href]) => href);
+const links = presentLinks(publication.links);
+const titleHref = publication.links?.project || publication.links?.paper;
+const MediaWrapper = titleHref ? 'a' : 'div';
+const isVideo = /\.(mp4|webm)$/i.test(publication.image ?? '');
 ---
 
-<article class:list={['publication', { selected: publication.selected }]}>
-  <h3>{publication.title}</h3>
-  <p class="authors">
-    {
-      publication.authors.map((author, index) => (
-        <>
-          {author === 'Ruihong Cen' ? <strong>{author}</strong> : author}
-          {index < publication.authors.length - 1 ? ', ' : ''}
-        </>
-      ))
-    }
-  </p>
-  <p class="meta">
-    {publication.venue} · {publication.year}
-    {publication.status && ` · ${publication.status}`}
-  </p>
-  {publication.summary && <p class="summary">{publication.summary}</p>}
-  {links.length > 0 && (
-    <div class="item-links">
-      {links.map(([label, href]) => <a href={href}>{label}</a>)}
-    </div>
+<article class:list={['entry', { 'has-media': publication.image }]}>
+  {publication.image && (
+    <MediaWrapper class="entry-media-wrap" href={titleHref} tabindex={titleHref ? '-1' : undefined}>
+      {isVideo ? (
+        <video class="entry-media" src={publication.image} autoplay muted loop playsinline />
+      ) : (
+        <img class="entry-media" src={publication.image} alt="" loading="lazy" />
+      )}
+    </MediaWrapper>
   )}
+  <div>
+    <h3 class="entry-title">
+      {titleHref ? <a href={titleHref}>{publication.title}</a> : publication.title}
+    </h3>
+    <p class="entry-line">
+      {
+        publication.authors.map((author, index) => (
+          <>
+            {author === profile.name ? <strong>{author}</strong> : author}
+            {index < publication.authors.length - 1 ? ', ' : ''}
+          </>
+        ))
+      }
+    </p>
+    <p class="entry-line">
+      <em>{publication.venue}</em>, {publication.year}
+      {publication.status && publication.status !== 'published' && ` · ${publication.status}`}
+    </p>
+    {publication.summary && <p class="entry-line">{publication.summary}</p>}
+    {links.length > 0 && (
+      <p class="entry-links">
+        {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
+    )}
+  </div>
 </article>

@@ -1,5 +1,6 @@
 ---
 import WritingPostLayout from '../../layouts/WritingPostLayout.astro';
+import { slugOf } from '../../utils/content';
 
 export async function getStaticPaths() {
   const posts = Object.values(import.meta.glob('../../content/writing/*.mdx', { eager: true })).filter(
@@ -7,9 +8,7 @@ export async function getStaticPaths() {
   );
 
   return posts.map((post) => ({
-    params: {
-      slug: post.file.split('/').pop()?.replace(/\.(md|mdx)$/, ''),
-    },
+    params: { slug: slugOf(post.file) },
     props: { post },
   }));
 }

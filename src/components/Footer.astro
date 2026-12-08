@@ -1,20 +1,22 @@
 ---
-const year = new Date().getFullYear();
+import Icon from './Icon.astro';
+import { profile, socialLinks } from '../data/profile';
 
-const links = [
-  { href: 'mailto:ruihongcen11@gmail.com', label: 'Email' },
-  { href: 'https://github.com/LawrenceShum', label: 'GitHub' },
-  { href: '#', label: 'Google Scholar' },
-  { href: '#', label: 'LinkedIn' },
-  { href: '/cv.pdf', label: 'CV' },
-];
+const now = new Date();
+const updated = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric' }).format(now);
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>© {year} Ruihong Cen</span>
+    <span>© {now.getFullYear()} {profile.name} · Last updated {updated}</span>
     <div class="footer-links">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {
+        socialLinks.map((link) => (
+          <a href={link.href} aria-label={link.label} title={link.label}>
+            <Icon name={link.icon} />
+          </a>
+        ))
+      }
     </div>
   </div>
 </footer>

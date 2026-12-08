@@ -1,40 +1,51 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { education, experience, interests, profile } from '../data/profile';
 
-const interests = [
-  'Computer graphics',
-  'Generative AI for shape design',
-  'LLM-based design agents'
-];
+const timelines = [
+  { title: 'Education', entries: education },
+  { title: 'Experience', entries: experience },
+].filter((timeline) => timeline.entries.length > 0);
 ---
 
-<PageLayout title="About" intro="Biography, research interests, and contact details." narrow>
-  <section class="section article-container prose">
-    <h2>Biography</h2>
+<PageLayout title="About" description={`Biography, education, and contact details of ${profile.name}.`}>
+  <section class="section prose">
     <p>
-      I am a PhD researcher working at the intersection of computer graphics
-      and generative AI. My research interests include
-      physically based simulation, computational design, 
-      and AI-assisted computational design.
+      I am a PhD student in Computer Science at the National University of Singapore, working at
+      the intersection of computer graphics and generative AI. My research interests include
+      physically based simulation, computational design, and AI-assisted design.
     </p>
+  </section>
 
-    <h2>Research Interests</h2>
-    <ul>
+  <section class="section">
+    <div class="section-header"><h2>Research Interests</h2></div>
+    <ul class="plain-list">
       {interests.map((interest) => <li>{interest}</li>)}
     </ul>
+  </section>
 
-    <h2>Education</h2>
-    <p>PhD. in computer science. National University of Singapore, 2025 - 2029 (expected).</p>
-    <p>M.E. in computer science. Nankai University, 2021 - 2024.</p>
-    <p>B.E. in process equipment & controls. South China University of Technology, 2017 - 2021.</p>  
+  {
+    timelines.map((timeline) => (
+      <section class="section">
+        <div class="section-header">
+          <h2>{timeline.title}</h2>
+        </div>
+        <ul class="timeline">
+          {timeline.entries.map((entry) => (
+            <li>
+              <span class="timeline-title">{entry.title}</span>
+              <span class="timeline-period">{entry.period}</span>
+              <span class="timeline-org">{entry.org}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 
-    <h2>Experience</h2>
-    <p>Add research lab, internship, teaching, and collaboration details here.</p>
-
-    <h2>Contact</h2>
-    <p>
-      <a href="mailto:ruihongcen11@gmail.com">Email</a> ·
-      <a href="https://github.com/LawrenceShum">GitHub</a> ·
-    </p>
+  <section class="section">
+    <div class="section-header"><h2>Contact</h2></div>
+    <SocialLinks />
   </section>
 </PageLayout>

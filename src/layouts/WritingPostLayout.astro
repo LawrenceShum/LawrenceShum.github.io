@@ -1,5 +1,6 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import PageLayout from './PageLayout.astro';
+import { formatDate } from '../utils/content';
 
 interface Props {
   title: string;
@@ -10,26 +11,23 @@ interface Props {
 }
 
 const { title, description, date, updated, tags = [] } = Astro.props;
-const formatDate = (value: Date | string) =>
-  new Intl.DateTimeFormat('en', { dateStyle: 'medium' }).format(new Date(value));
+const showUpdated = updated && formatDate(updated) !== formatDate(date);
 ---
 
-<BaseLayout title={title} description={description} noindex>
-  <article class="article-container page-hero">
-    <p class="eyebrow">Writing</p>
-    <h1>{title}</h1>
-    {description && <p class="lead">{description}</p>}
-    <p class="meta">
+<PageLayout title={title} intro={description} noindex>
+  <p class="eyebrow" slot="eyebrow">Writing</p>
+  <Fragment slot="meta">
+    <p class="page-meta">
       {formatDate(date)}
-      {updated && ` · Updated ${formatDate(updated)}`}
+      {showUpdated && ` · Updated ${formatDate(updated)}`}
     </p>
     {tags.length > 0 && (
-      <div class="tag-row" aria-label="Tags">
-        {tags.map((tag) => <span class="tag">{tag}</span>)}
-      </div>
+      <ul class="tag-list" aria-label="Tags">
+        {tags.map((tag) => <li class="tag">{tag}</li>)}
+      </ul>
     )}
-  </article>
-  <article class="article-container prose">
+  </Fragment>
+  <article class="prose">
     <slot />
   </article>
-</BaseLayout>
+</PageLayout>

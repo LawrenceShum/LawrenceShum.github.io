@@ -1,20 +1,28 @@
 ---
+import { presentLinks } from '../utils/content';
+
 const { project, slug } = Astro.props;
-const links = Object.entries(project.frontmatter.links ?? {}).filter(([, href]) => href);
+const { title, description, status, date, tags = [], image, links } = project.frontmatter;
+const projectLinks = presentLinks(links);
 ---
 
-<article class="project-card">
-  <h3><a href={`/projects/${slug}/`}>{project.frontmatter.title}</a></h3>
-  <p class="summary">{project.frontmatter.description}</p>
-  <p class="meta">{project.frontmatter.status}</p>
-  {project.frontmatter.tags?.length > 0 && (
-    <div class="tag-row">
-      {project.frontmatter.tags.map((tag: string) => <span class="tag">{tag}</span>)}
-    </div>
-  )}
-  {links.length > 0 && (
-    <div class="item-links">
-      {links.map(([label, href]) => <a href={href as string}>{label}</a>)}
-    </div>
-  )}
+<article class:list={['entry', { 'has-media': image }]}>
+  {image && <img class="entry-media" src={image} alt="" loading="lazy" />}
+  <div>
+    <h3 class="entry-title"><a href={`/projects/${slug}/`}>{title}</a></h3>
+    <p class="entry-line">{description}</p>
+    <p class="entry-line entry-meta">
+      {status} · {new Date(date).getFullYear()}
+    </p>
+    {tags.length > 0 && (
+      <ul class="tag-list">
+        {tags.map((tag: string) => <li class="tag">{tag}</li>)}
+      </ul>
+    )}
+    {projectLinks.length > 0 && (
+      <p class="entry-links">
+        {projectLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
+    )}
+  </div>
 </article>

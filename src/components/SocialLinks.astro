@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+import { socialLinks } from '../data/profile';
+---
+
+<ul class="social-links" aria-label="Contact and profile links">
+  {
+    socialLinks.map((link) => (
+      <li>
+        <a href={link.href}>
+          <Icon name={link.icon} />
+          {link.label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

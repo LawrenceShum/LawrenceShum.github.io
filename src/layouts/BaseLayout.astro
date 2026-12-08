@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 
@@ -12,11 +13,11 @@ interface Props {
 
 const {
   title,
-  description = 'Personal academic website for Ruihong Cen.',
+  description = `Personal academic website of ${profile.name}.`,
   noindex = false,
 } = Astro.props;
 
-const pageTitle = title === 'Ruihong Cen' ? title : `${title} | Ruihong Cen`;
+const pageTitle = title === profile.name ? title : `${title} | ${profile.name}`;
 ---
 
 <!doctype html>
@@ -24,13 +25,15 @@ const pageTitle = title === 'Ruihong Cen' ? title : `${title} | Ruihong Cen`;
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      const saved = localStorage.getItem('theme');
+      let saved = null;
+      try {
+        saved = localStorage.getItem('theme');
+      } catch {}
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const shouldUseDark = saved ? saved === 'dark' : prefersDark;
-      document.documentElement.classList.toggle('dark', shouldUseDark);
+      document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : prefersDark);
     </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />

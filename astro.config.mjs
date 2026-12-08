@@ -8,6 +8,9 @@ import remarkMath from 'remark-math';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://lawrenceshum.github.io',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [mdx()],
   markdown: {
     remarkPlugins: [remarkMath],
