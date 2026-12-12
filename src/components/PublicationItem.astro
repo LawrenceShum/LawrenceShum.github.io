@@ -17,9 +17,12 @@ interface Publication {
 
 const { publication } = Astro.props as { publication: Publication };
 const links = presentLinks(publication.links);
-const titleHref = publication.links?.project || publication.links?.paper;
+const titleHref = publication.links?.project || publication.links?.paper || publication.links?.arxiv;
 const MediaWrapper = titleHref ? 'a' : 'div';
 const isVideo = /\.(mp4|webm)$/i.test(publication.image ?? '');
+// A trailing '*' on an author name marks equal contribution.
+const isSelf = (author: string) => author.replace(/\*$/, '') === profile.name;
+const hasEqualContribution = publication.authors.some((author) => author.endsWith('*'));
 ---
 
 <article class:list={['entry', { 'has-media': publication.image }]}>
@@ -40,11 +43,12 @@ const isVideo = /\.(mp4|webm)$/i.test(publication.image ?? '');
       {
         publication.authors.map((author, index) => (
           <>
-            {author === profile.name ? <strong>{author}</strong> : author}
+            {isSelf(author) ? <strong>{author}</strong> : author}
             {index < publication.authors.length - 1 ? ', ' : ''}
           </>
         ))
       }
+      {hasEqualContribution && <span class="entry-meta"> (* equal contribution)</span>}
     </p>
     <p class="entry-line">
       <em>{publication.venue}</em>, {publication.year}

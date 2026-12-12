@@ -5,7 +5,9 @@ export const formatDate = (value: Date | string) =>
 
 const linkLabels: Record<string, string> = {
   paper: 'Paper',
+  pdf: 'PDF',
   arxiv: 'arXiv',
+  openreview: 'OpenReview',
   project: 'Project page',
   code: 'Code',
   github: 'Code',

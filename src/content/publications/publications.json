@@ -1,18 +1,93 @@
 [
   {
-    "title": "Placeholder Publication Title",
-    "authors": ["Ruihong Cen", "Coauthor A", "Coauthor B"],
-    "venue": "Conference / Journal / Preprint",
+    "title": "Learning Control-Oriented World Models for Fluid-Solid Interaction",
+    "authors": ["Kangrui Zhang*", "Runze Zhang*", "Ruihong Cen*", "Yuchen He", "Bo Ren"],
+    "venue": "arXiv preprint",
     "year": 2026,
-    "status": "placeholder",
-    "image": "/images/publications/placeholder.webp",
+    "image": "/images/publications/fsi-world-model.webp",
     "links": {
-      "paper": "",
-      "project": "",
-      "code": "",
-      "bibtex": ""
+      "arxiv": "https://arxiv.org/abs/2611.39513"
     },
-    "summary": "Placeholder entry. Replace with a real publication when details are available.",
+    "summary": "FSI-WM, an online model-based RL framework that learns a compact, differentiable world model of only the bodies and actuator, together with a control policy, from black-box fluid–solid simulators (3D MPM and 2D lattice-Boltzmann)."
+  },
+  {
+    "title": "Fourier-Latent Diffusion for Constrained Generation of Triply Periodic Minimal Surfaces",
+    "authors": ["Shu Yan", "Ruihong Cen", "Bohan Wang"],
+    "venue": "arXiv preprint",
+    "year": 2026,
+    "image": "/images/publications/fourier-latent-tpms.webp",
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2608.02151"
+    },
+    "summary": "A diffusion model over a compact Fourier space in which periodicity and D2h symmetry hold by construction, generating low-mean-curvature TPMS conditioned on sparse points, target elastic properties, or both."
+  },
+  {
+    "title": "GPU-Accelerated Reissner–Mindlin Homogenization for Shellular Unit Cells from Implicit Geometry",
+    "authors": ["Ruihong Cen", "Bohan Wang"],
+    "venue": "ACM Transactions on Graphics (SIGGRAPH Asia 2026)",
+    "year": 2026,
+    "image": "/images/publications/shellular-homogenization.webp",
+    "links": {
+      "paper": "https://doi.org/10.1145/3842517",
+      "code": "https://github.com/LawrenceShum/RMhomo"
+    },
+    "summary": "Computes the homogenized elasticity of shellular unit cells straight from an implicit mid-surface: a Reissner–Mindlin shell discretized with unfitted TraceFEM on a fixed background grid, run entirely on the GPU with no surface or volume meshing, and differentiable for inverse design.",
+    "selected": true
+  },
+  {
+    "title": "DIQ-MPM: Dual Interface Quadrature MPM for Simulating Large Deformation and Fluid-Solid Coupling",
+    "authors": ["Kangrui Zhang", "Ruihong Cen", "Siyan Zhu", "Ruoyan Chen", "Bo Ren"],
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "year": 2026,
+    "image": "/images/publications/diq-mpm.webp",
+    "links": {
+      "paper": "https://doi.org/10.1109/TVCG.2026.3674656",
+      "pdf": "http://ren-bo.net/papers/zkr_tvcg2026.pdf",
+      "code": "https://github.com/KangruiZ/DIQ-MPM",
+      "video": "http://ren-bo.net/Videos/zkr_tvcg2026.mp4"
+    },
+    "summary": "A monolithic MPM framework that couples total-Lagrangian solids with incompressible Eulerian fluids. A dual interface quadrature maps interface information between the current and reference configurations, giving a single pressure-only system for stable two-way coupling.",
+    "selected": true
+  },
+  {
+    "title": "A Multigrid-Inspired Neural Iterative Solver for Poisson Equations on Large Voxel Grids",
+    "authors": ["Kangbo Lyu", "Ruihong Cen", "Yushen Wu", "Tao Du"],
+    "venue": "ICLR 2026 Workshop on AI and Partial Differential Equations",
+    "year": 2026,
+    "image": "/images/publications/neural-multigrid-poisson.webp",
+    "links": {
+      "paper": "https://people.iiis.tsinghua.edu.cn/~taodu/multigrid/lyu2026multigrid.pdf",
+      "openreview": "https://openreview.net/forum?id=lNcbGSWhJo",
+      "code": "https://github.com/combolv/dualnmg"
+    },
+    "summary": "A dual-channel neural multigrid preconditioner that pairs a classical smoother with a learned convolutional channel while staying SPD. On fluid pressure systems with 16–64M unknowns it is 1.03–1.26× faster than a tuned geometric multigrid solver."
+  },
+  {
+    "title": "Layer-based Simulation for Three-Dimensional Fluid Flow in Spherical Coordinates",
+    "authors": ["Ruihong Cen", "Bo Ren"],
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "year": 2024,
+    "image": "/images/publications/layer-spherical-fluid.webp",
+    "links": {
+      "paper": "https://doi.org/10.1109/TVCG.2024.3360521",
+      "pdf": "http://ren-bo.net/papers/crh_tvcg2024.pdf",
+      "video": "http://ren-bo.net/Videos/crh_tvcg2024.mp4"
+    },
+    "summary": "A practical 3D fluid simulator in spherical coordinates. A layer-by-layer structure and a boundary-aware pressure solver recover horizontal and vertical motion over arbitrary terrain inside a spherical shell of finite thickness, with flexible artistic control.",
+    "selected": true
+  },
+  {
+    "title": "NeuSmoke: Efficient Smoke Reconstruction and View Synthesis with Neural Transportation Fields",
+    "authors": ["Jiaxiong Qiu", "Ruihong Cen", "Zhong Li", "Han Yan", "Ming-Ming Cheng", "Bo Ren"],
+    "venue": "SIGGRAPH Asia 2024 Conference Papers",
+    "year": 2024,
+    "image": "/images/publications/neusmoke.webp",
+    "links": {
+      "paper": "https://doi.org/10.1145/3680528.3687667",
+      "pdf": "http://ren-bo.net/papers/qjx_sigasia2024.pdf",
+      "video": "http://ren-bo.net/Videos/qjx_sigasia2024.mp4"
+    },
+    "summary": "Reconstructs dynamic smoke from multi-view videos in two stages: neural transportation fields constrained by the transport equation, then CNN-based refinement with novel-view color and depth. Training is over 10× faster than previous physics-informed approaches.",
     "selected": true
   }
 ]
