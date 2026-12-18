@@ -54,6 +54,7 @@
     "authors": ["Kangbo Lyu", "Ruihong Cen", "Yushen Wu", "Tao Du"],
     "venue": "ICLR 2026 Workshop on AI and Partial Differential Equations",
     "year": 2026,
+    "highlight": "Oral Presentation",
     "image": "/images/publications/neural-multigrid-poisson.webp",
     "links": {
       "paper": "https://people.iiis.tsinghua.edu.cn/~taodu/multigrid/lyu2026multigrid.pdf",

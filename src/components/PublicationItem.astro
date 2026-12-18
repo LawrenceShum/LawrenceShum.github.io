@@ -8,6 +8,8 @@ interface Publication {
   venue: string;
   year: number;
   status?: string;
+  // Shown in bold after the venue, e.g. 'Oral Presentation' or 'Best Paper Award'.
+  highlight?: string;
   // Teaser image or looping video, e.g. '/images/publications/my-paper.jpg' or '.mp4'.
   image?: string;
   links?: Record<string, string>;
@@ -53,6 +55,7 @@ const hasEqualContribution = publication.authors.some((author) => author.endsWit
     <p class="entry-line">
       <em>{publication.venue}</em>, {publication.year}
       {publication.status && publication.status !== 'published' && ` · ${publication.status}`}
+      {publication.highlight && <> · <strong>{publication.highlight}</strong></>}
     </p>
     {publication.summary && <p class="entry-line">{publication.summary}</p>}
     {links.length > 0 && (
